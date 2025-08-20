@@ -1,0 +1,23 @@
+CREATE TABLE transactions1 (
+    transaction_id VARCHAR(255) PRIMARY KEY,
+    transaction_date DATE NOT NULL,
+    description TEXT,
+    amount DECIMAL(10, 2) NOT NULL,
+    type VARCHAR(20) -- 'Revenue' or 'Expense'
+);
+-- Sample Revenue Transactions
+INSERT INTO transactions (transaction_id, transaction_date, description, amount, type)
+VALUES ('REV001', '2023-10-01', 'Sale of Product A', 1500.00, 'Revenue');
+
+INSERT INTO transactions (transaction_id, transaction_date, description, amount, type)
+VALUES ('REV002', '2023-10-02', 'Consulting Services', 2500.50, 'Revenue');
+
+INSERT INTO transactions (transaction_id, transaction_date, description, amount, type)
+VALUES ('REV003', '2023-10-05', 'Sale of Product B', 750.75, 'Revenue');
+
+-- Sample Expense Transactions
+INSERT INTO transactions (transaction_id, transaction_date, description, amount, type)
+VALUES ('EXP001', '2023-10-03', 'Office Supplies', 250.00, 'Expense');
+
+INSERT INTO transactions (transaction_id, transaction_date, description, amount, type)
+VALUES ('EXP002', '2023-10-04', 'Marketing Campaign', 1200.00, 'Expense');
