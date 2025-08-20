@@ -1,0 +1,55 @@
+import streamlit as st
+from Backend import Database
+import pandas as pd
+
+def main():
+    st.title("Finance: Revenue & Expense Tracker")
+
+    db = Database()
+
+    st.sidebar.title("Add New Transaction")
+    transaction_id = st.sidebar.text_input("Transaction ID")
+    transaction_date = st.sidebar.date_input("Transaction Date")
+    description = st.sidebar.text_area("Description")
+    amount = st.sidebar.number_input("Amount", value=0.0, format="%.2f")
+    type = st.sidebar.selectbox("Type", ["Revenue", "Expense"])
+
+    if st.sidebar.button("Add Transaction"):
+        db.create_transaction(transaction_id, transaction_date, description, amount, type)
+        st.sidebar.success("Transaction added successfully!")
+
+    st.header("Transactions")
+
+    filter_type = st.selectbox("Filter by Type", ["All", "Revenue", "Expense"])
+    sort_by = st.selectbox("Sort by", ["transaction_date", "amount"])
+
+    transactions = db.read_transactions(filter_by=filter_type, sort_by=sort_by)
+
+    if transactions:
+        df = pd.DataFrame(transactions, columns=["Transaction ID", "Date", "Description", "Amount", "Type"])
+        st.dataframe(df)
+    else:
+        st.write("No transactions found.")
+
+    st.header("Business Insights")
+
+    total_transactions = db.get_total_transactions()
+    total_revenue = db.get_total_revenue()
+    total_expenses = db.get_total_expenses()
+    net_income = db.get_net_income()
+
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric("Total Transactions", total_transactions)
+    with col2:
+        st.metric("Total Revenue", f"${total_revenue:,.2f}")
+    with col3:
+        st.metric("Total Expenses", f"${total_expenses:,.2f}")
+    with col4:
+        st.metric("Net Income", f"${net_income:,.2f}")
+
+
+    db.close_connection()
+
+if __name__ == '__main__':
+    main()
